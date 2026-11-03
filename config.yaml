@@ -1,0 +1,27 @@
+telegram_sources:
+  - { username: ozonru, priority: 10, type: official }
+  - { username: ozonhq, priority: 10, type: official }
+  - { username: ozonmarketplace, priority: 10, type: official }
+  - { username: postavleno, priority: 6, type: media }
+  - { username: novak_WB, priority: 5, type: media }
+  - { username: ekspertmp, priority: 6, type: media }
+  - { username: mplace, priority: 7, type: media }
+  - { username: ProdaemOZON, priority: 6, type: media }
+  - { username: vitaecom, priority: 6, type: media }
+  - { username: smenik_mp, priority: 6, type: media }
+destinations:
+  OZON_NEWS: { channel_id: "" }
+  OZON_ANALYTICS: { channel_id: "" }
+  OZON_PROMOTION: { channel_id: "" }
+  OZON_CASES: { channel_id: "" }
+  OZON_PRODUCTS: { channel_id: "" }
+publication_times: ["12:00", "15:00", "18:00"]
+daily_limits:
+  default: 3
+prefilter:
+  min_text_length: 80
+  ad_keywords: ["курс", "интенсив", "вебинар", "купить курс", "регистрация", "промокод", "подписывайтесь", "розыгрыш"]
+  # Жёстко отсекаем типичный развлекательный/покупательский контент до обращения к AI.
+  irrelevant_keywords: ["конкурс", "разыгрываем", "подарок за", "выиграй", "для покупателей"]
+  # Не ставим в очередь пограничные материалы, в пользе которых для продавца AI не уверен.
+  min_relevance_confidence: 0.7

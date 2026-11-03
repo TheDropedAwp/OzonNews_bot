@@ -1,0 +1,17 @@
+[Unit]
+Description=Marketplace News Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=botuser
+Group=botuser
+WorkingDirectory=/opt/marketplace-news-bot
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/marketplace-news-bot/.venv/bin/python -m app.main run
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
